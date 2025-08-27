@@ -1,0 +1,58 @@
+/* You can add global styles to this file, and also import other style files */
+@import "shared.less";
+
+h1,
+h1 {
+  color: #369;
+  font-size: 250%;
+  .primary-font();
+}
+h2,
+h3 {
+  color: #444;
+  font-weight: lighter;
+  .primary-font();
+}
+body {
+  margin: 2em;
+}
+body,
+input[type="text"],
+button {
+  color: #333;
+  .secondary-font();
+}
+button {
+  background-color: #eee;
+  border: none;
+  .secondary-font();
+  border-radius: 4px;
+  width: 100%;
+  cursor: pointer;
+  box-shadow: inset 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  color: black;
+  font-size: 1.2rem;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  &:hover {
+    background-color: black;
+    color: white;
+  }
+  &:disabled {
+    background-color: #eee;
+    color: #aaa;
+    cursor: auto;
+  }
+}
+
+li {
+  list-style-type: none;
+}
+
+ul {
+  padding: 0;
+}
+
+* {
+  .primary-font();
+}

@@ -1,0 +1,39 @@
+<div class="users">
+  <div class="users-list shadow-lg">
+    <h2 class="title">Users List</h2>
+    <div class="filter">
+      <span>Search by name and status</span>
+      <input
+        type="search"
+        placeholder="Search by name"
+        #nameFilter
+        (input)="updateNameFilter(nameFilter.value)"
+      />
+      <select (change)="updateActiveFilter(activeFilter.value)" #activeFilter>
+        <option value="all" selected>All</option>
+        <option value="active">Active</option>
+        <option value="notActive">Not active</option>
+      </select>
+    </div>
+    <ul>
+      <li *ngFor="let user of filteredUsers">
+        <button
+          [class.selected]="user === selectedUser"
+          type="button"
+          (click)="onSelect(user)"
+        >
+          <span class="id">{{ user.id }}. </span>
+          <span class="name">{{ user.name }} </span>
+        </button>
+      </li>
+    </ul>
+  </div>
+  <div *ngIf="selectedUser; else noUser" class="selected-user shadow-lg">
+    <h2>{{ selectedUser.name | titlecase }} Details</h2>
+    <div>ID: {{ selectedUser.id }}</div>
+    <div>Email: {{ selectedUser.email }}</div>
+  </div>
+</div>
+<ng-template #noUser>
+  <div class="selected-user shadow-lg"><h2>Please select a user.</h2></div>
+</ng-template>

@@ -1,0 +1,43 @@
+@import "src/shared.less";
+
+.selected {
+  background-color: black;
+  color: white;
+}
+
+.title {
+  padding: 8px 16px;
+  text-align: center;
+}
+
+.filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-direction: column;
+  .medium-padding();
+}
+
+.users {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 12px;
+  gap: 16px;
+  width: 800px;
+}
+
+.selected-user {
+  .medium-padding();
+  border-radius: 12px;
+  width: 400px;
+  height: 100%;
+  text-align: center;
+}
+
+.users-list {
+  .medium-padding();
+  border-radius: 12px;
+  width: 400px;
+  flex-shrink: 0;
+}
